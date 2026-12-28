@@ -21,7 +21,7 @@ export function ContactEmailButton() {
       type="button"
       id="copy-email-button"
       onClick={handleCopy}
-      className="interactive-press group inline-flex items-baseline gap-2.5 font-serif text-heading text-ink"
+      className="interactive-press group inline-flex items-baseline gap-2.5 text-heading font-normal tracking-[-0.02em] text-ink"
     >
       <span className="underline decoration-mercor decoration-1 underline-offset-4 transition-colors group-hover:text-mercor-deep group-hover:decoration-mercor-deep group-hover:decoration-2">
         {siteConfig.email}

@@ -1,5 +1,5 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import type { Metadata, Viewport } from 'next';
 import { siteConfig } from '@/lib/site';
 import './globals.css';

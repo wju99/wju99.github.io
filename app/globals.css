@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 @theme inline {
-  /* Fonts */
-  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Fonts — Geist & Geist Mono (matching skild.ai) */
+  --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Geist Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Navy + Mercor Light Blue Palette (Light Theme Only) */
   --color-paper: #f7f9fc;
@@ -24,7 +24,7 @@
   --color-accent-hover: var(--color-mercor-deep);
   --color-water: var(--color-mercor-light);
 
-  /* Fluid Editorial Type Scale (inspired by sfdata.com) */
+  /* Fluid Type Scale */
   --text-micro: clamp(0.6875rem, 0.65rem + 0.12vw, 0.75rem);
   --text-micro--line-height: 1.4;
   --text-micro--letter-spacing: 0.01em;
@@ -39,12 +39,12 @@
   --text-lede--line-height: 1.45;
 
   --text-prose: clamp(0.9375rem, 0.875rem + 0.15vw, 1rem);
-  --text-prose--line-height: 1.65;
+  --text-prose--line-height: 1.68;
 
   --text-heading: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
-  --text-heading--line-height: 1.2;
+  --text-heading--line-height: 1.25;
 
-  --text-title: clamp(1.4375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-title: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
   --text-title--line-height: 1.2;
 
   /* Spacing */
@@ -62,7 +62,6 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -73,7 +72,7 @@ body {
   color: var(--color-ink);
 }
 
-/* Entrance choreography matching sfdata.com */
+/* Entrance choreography */
 @keyframes hero-fade-up {
   from {
     opacity: 0;
@@ -106,11 +105,11 @@ body {
 }
 
 .prose-editorial h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--text-heading);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   margin: 4rem 0 1.25rem;
   color: var(--color-ink);
@@ -132,13 +131,6 @@ body {
   color: var(--color-mercor-deep);
   text-decoration-color: var(--color-mercor-deep);
   text-decoration-thickness: 2px;
-}
-
-/* Scaffold slot appearance — clean, quiet, ready for real content */
-.scaffold-slot {
-  border-left: 1.5px solid var(--color-mercor-light);
-  padding-left: 1rem;
-  color: var(--color-muted);
 }
 
 .interactive-press {

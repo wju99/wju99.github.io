@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site';
 export function HeroNav() {
   return (
     <nav aria-label="Primary" className="flex items-center justify-center">
-      <ul className="flex items-center gap-6 text-meta sm:gap-8">
+      <ul className="flex items-center gap-6 text-meta font-medium tracking-[-0.01em] sm:gap-8">
         {siteConfig.nav.map((item) => (
           <li key={item.label}>
             <Link
