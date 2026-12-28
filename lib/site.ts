@@ -15,7 +15,7 @@ export interface ScaffoldRow {
  * Replace placeholder strings below with your own personal content.
  */
 export const siteConfig = {
-  name: 'Your Name',
+  name: 'Will Ju',
   tagline: 'One-line bio or positioning statement.',
   description: 'Personal portfolio scaffold.',
   url: 'https://wju99.github.io',
