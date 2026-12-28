@@ -24,7 +24,7 @@ export interface AboutPillar {
 export const siteConfig = {
   name: 'Will Ju',
   tagline: 'Building AI agents for Growth',
-  description: 'Will Ju — Building AI agents for Growth.',
+  description: 'Will Ju - Building AI agents for Growth.',
   url: 'https://wju99.github.io',
   email: 'willju88@gmail.com',
 
@@ -43,7 +43,7 @@ export const siteConfig = {
     heading: 'About',
     lead: 'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in Legal AI and solve one of its most challenging problems: understanding how one case relates to another. As Clio expanded its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
     challengeIntro:
-      'It quickly became apparent that the biggest challenge in building an AI legal citator was evaluation. LLMs are inherently non-deterministic, and so are legal treatments — show the same two cases to different lawyers, and you might get different opinions on their relationship.',
+      'It quickly became apparent that the biggest challenge in building an AI legal citator was evaluation. LLMs are inherently non-deterministic, and so are legal treatments - show the same two cases to different lawyers, and you might get different opinions on their relationship.',
     approachesIntro: 'I started with a combined approach:',
     approaches: [
       {
@@ -70,19 +70,19 @@ export const siteConfig = {
         index: '01',
         title: 'Data',
         detail:
-          "A mix of proprietary data no one else has and third-party data from vendors — without the underlying data, there's nothing to work with.",
+          "A mix of proprietary data no one else has and third-party data from vendors - without the underlying data, there's nothing to work with.",
       },
       {
         index: '02',
         title: 'How you understand that data',
         detail:
-          'At Omni, we call this the semantic layer — and recently it\'s come up a lot under the buzzword "ontology" in the data community.',
+          'At Omni, we call this the semantic layer - and recently it\'s come up a lot under the buzzword "ontology" in the data community.',
       },
     ] as AboutPillar[],
     closing:
       'Regardless of what you want to call it, your differentiator in an AI world is a combination of the data you have and how effectively you are able to use it.',
     currentRole:
-      "That led me to where I am today — Omni. We're solving how teams make sense of their own data, and how to enable AI agents to understand it and work within a company's context.",
+      "That led me to where I am today - Omni. We're solving how teams make sense of their own data, and how to enable AI agents to understand it and work within a company's context.",
   },
 
   blog: [
