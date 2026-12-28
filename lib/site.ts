@@ -91,7 +91,7 @@ export const siteConfig = {
   ] as ScaffoldRow[],
 
   chat: {
-    note: 'hmu on LinkedIn or email for a quick coffee chat',
+    note: 'hmu on linkedin or email for a quick coffee chat',
   },
 
   links: [
