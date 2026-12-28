@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme inline {
+  /* Fonts */
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Navy + Mercor Light Blue Palette (Light Theme Only) */
+  --color-paper: #f7f9fc;
+  --color-ink: #0b1d3a;
+  --color-navy-mid: #1a335c;
+  --color-muted: #586a87;
+  --color-hairline: #dce4f4;
+
+  --color-mercor: #7c86ff;
+  --color-mercor-light: #a1b6ff;
+  --color-mercor-deep: #4f46e5;
+  --color-mercor-tint: #ebefff;
+
+  /* Semantic aliases */
+  --color-surface: var(--color-paper);
+  --color-accent: var(--color-mercor);
+  --color-accent-hover: var(--color-mercor-deep);
+  --color-water: var(--color-mercor-light);
+
+  /* Fluid Editorial Type Scale (inspired by sfdata.com) */
+  --text-micro: clamp(0.6875rem, 0.65rem + 0.12vw, 0.75rem);
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.01em;
+
+  --text-meta: clamp(0.8125rem, 0.75rem + 0.15vw, 0.875rem);
+  --text-meta--line-height: 1.4;
+
+  --text-byline: clamp(0.8125rem, 0.75rem + 0.15vw, 0.875rem);
+  --text-byline--line-height: 1.6;
+
+  --text-lede: clamp(0.9375rem, 0.875rem + 0.15vw, 1rem);
+  --text-lede--line-height: 1.45;
+
+  --text-prose: clamp(0.9375rem, 0.875rem + 0.15vw, 1rem);
+  --text-prose--line-height: 1.65;
+
+  --text-heading: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-heading--line-height: 1.2;
+
+  --text-title: clamp(1.4375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-title--line-height: 1.2;
+
+  /* Spacing */
+  --spacing-gutter: clamp(1.25rem, 3vw, 2rem);
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-mercor-tint);
+  color: var(--color-ink);
+}
+
+/* Entrance choreography matching sfdata.com */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-fade-up 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter {
+    animation: none;
+  }
+}
+
+/* Editorial prose styling */
+.prose-editorial p {
+  text-wrap: pretty;
+  margin-bottom: 1.5rem;
+}
+
+.prose-editorial h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 4rem 0 1.25rem;
+  color: var(--color-ink);
+}
+
+.prose-editorial a:not(.no-prose-link) {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mercor);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition:
+    color 150ms ease-out,
+    text-decoration-color 150ms ease-out,
+    text-decoration-thickness 150ms ease-out;
+}
+
+.prose-editorial a:not(.no-prose-link):hover {
+  color: var(--color-mercor-deep);
+  text-decoration-color: var(--color-mercor-deep);
+  text-decoration-thickness: 2px;
+}
+
+/* Scaffold slot appearance — clean, quiet, ready for real content */
+.scaffold-slot {
+  border-left: 1.5px solid var(--color-mercor-light);
+  padding-left: 1rem;
+  color: var(--color-muted);
+}
+
+.interactive-press {
+  transition:
+    color 150ms ease-out,
+    transform 150ms ease-out,
+    opacity 150ms ease-out;
+}
+
+.interactive-press:active {
+  transform: scale(0.97);
+}
