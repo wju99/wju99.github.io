@@ -82,7 +82,7 @@ export const siteConfig = {
     closing:
       'Regardless of what you want to call it, your differentiator in an AI world is a combination of the data you have and how effectively you are able to use it.',
     currentRole:
-      "That led me to where I am today - Omni. We're solving how teams make sense of their own data, and how to enable AI agents to understand it and work within a company's context.",
+      "This is why I joined Omni. We're solving how teams make sense of their own data, and how to enable AI agents to understand it and work within a company's context.",
   },
 
   blog: [
