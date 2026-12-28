@@ -7,6 +7,8 @@ import { SiteFooter } from '@/components/site-footer';
 import { siteConfig } from '@/lib/site';
 
 export default function HomePage() {
+  const { about } = siteConfig;
+
   return (
     <>
       <ReadingProgress />
@@ -53,14 +55,75 @@ export default function HomePage() {
           className="prose-editorial mx-auto max-w-prose scroll-mt-0 px-gutter pt-24 pb-24 font-sans text-prose font-normal outline-none md:pt-40"
         >
           <h1 className="mb-8 text-title font-normal tracking-[-0.025em] text-balance text-ink">
-            {siteConfig.about.heading}
+            {about.heading}
           </h1>
 
-          {siteConfig.about.paragraphs.map((paragraph, idx) => (
-            <p key={idx} className="text-ink/90">
-              {paragraph}
+          {/* Editorial lead */}
+          <p className="!mb-8 text-[1.0625rem] leading-[1.68] tracking-[-0.01em] text-ink sm:text-[1.125rem]">
+            {about.lead}
+          </p>
+
+          {/* The evaluation challenge */}
+          <p className="text-ink/85">{about.challengeIntro}</p>
+
+          <p className="!mb-4 text-ink/85">{about.approachesIntro}</p>
+
+          <ul className="mb-8 divide-y divide-hairline border-y border-hairline">
+            {about.approaches.map((item) => (
+              <li
+                key={item.label}
+                className="grid gap-1 py-3.5 sm:grid-cols-[9.5rem_1fr] sm:items-baseline sm:gap-4"
+              >
+                <span className="font-mono text-micro font-medium tracking-[0.01em] text-mercor-deep">
+                  {item.label}
+                </span>
+                <span className="text-pretty text-ink/85">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* Bottleneck & production traces */}
+          <p className="text-ink/85">{about.bottleneck}</p>
+
+          {/* Concrete production trace example callout */}
+          <aside className="my-8 border-l-2 border-mercor bg-mercor-tint/40 py-3.5 pr-4 pl-4 sm:py-4 sm:pr-5 sm:pl-5">
+            <div className="mb-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-mercor-deep uppercase">
+              {about.example.label}
+            </div>
+            <p className="!mb-0 text-[0.9375rem] leading-[1.65] text-ink/90">
+              {about.example.body}
             </p>
-          ))}
+          </aside>
+
+          {/* Core takeaway & numbered pillars */}
+          <p className="!mb-5 text-ink/85">{about.takeawayIntro}</p>
+
+          <ol className="mb-8 divide-y divide-hairline border-y border-hairline">
+            {about.pillars.map((pillar) => (
+              <li
+                key={pillar.index}
+                className="flex items-baseline gap-4 py-4"
+              >
+                <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
+                  {pillar.index}
+                </span>
+                <div className="flex flex-col gap-1">
+                  <span className="font-medium tracking-[-0.01em] text-ink">
+                    {pillar.title}
+                  </span>
+                  {pillar.detail && (
+                    <span className="text-pretty text-ink/80">
+                      {pillar.detail}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p className="!mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
+            {about.closing}
+          </p>
 
           {/* Blog scaffold */}
           <section id="blog" className="scroll-mt-16">

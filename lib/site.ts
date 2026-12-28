@@ -10,6 +10,17 @@ export interface ScaffoldRow {
   href?: string;
 }
 
+export interface AboutApproach {
+  label: string;
+  detail: string;
+}
+
+export interface AboutPillar {
+  index: string;
+  title: string;
+  detail?: string;
+}
+
 export const siteConfig = {
   name: 'Will Ju',
   tagline: 'Building AI agents for Growth',
@@ -30,12 +41,44 @@ export const siteConfig = {
 
   about: {
     heading: 'About',
-    paragraphs: [
-      'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in one of the hottest fields (Legal AI) and solve one of its most challenging problems: understanding how one case relates to another. As Clio was expanding its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
-      'It quickly became apparent that the biggest challenge in building an AI legal citator was evaluation. LLMs are inherently non-deterministic, and so are legal treatments — show the same two cases to different lawyers, and you might get different opinions on their relationship. I started off with a combined approach of contracting Canadian legal experts to help us label a gold set and then using that gold set to refine the initial prototype. I also built an LLM judge using a more intelligent model to periodically review and grade small output samples.',
-      'However, this approach hit a ceiling pretty quickly, with human review and the size of our gold set as the primary bottlenecks. We needed other ways to determine correctness besides having human experts label each output. The answer to this bottleneck was leveraging real production traces. For example, if our AI recommended using Case A to strengthen an argument and the customer rejected that suggestion or expressed strong frustration in the chat session, then it could be assumed that our treatment label for Case A was incorrect.',
-      'From this experience, I came to the realization that the key to successfully leveraging AI is 1) data and 2) how you are able to understand that data. At Omni, we call the latter the semantic layer, and recently it\'s come up a lot under the buzzword "ontology" in the data community. Regardless of what you want to call it, your differentiator in an AI world is a combination of the data you have and how effectively you are able to use it.',
-    ],
+    lead: 'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in Legal AI and solve one of its most challenging problems: understanding how one case relates to another. As Clio expanded its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
+    challengeIntro:
+      'It quickly became apparent that the biggest challenge in building an AI legal citator was evaluation. LLMs are inherently non-deterministic, and so are legal treatments — show the same two cases to different lawyers, and you might get different opinions on their relationship.',
+    approachesIntro: 'I started with a combined approach:',
+    approaches: [
+      {
+        label: 'Human gold set',
+        detail:
+          'Contracted Canadian legal experts to label a gold set, then used it to refine the initial prototype.',
+      },
+      {
+        label: 'LLM judge',
+        detail:
+          'Built an automated judge using a more intelligent model to periodically review and grade small output samples.',
+      },
+    ] as AboutApproach[],
+    bottleneck:
+      'This approach hit a ceiling pretty quickly, with human review and the size of our gold set as the primary bottlenecks. We needed ways to determine correctness beyond having human experts label each output. The answer was leveraging real production traces.',
+    example: {
+      label: 'Example · Production trace',
+      body: 'If our AI recommended using Case A to strengthen an argument and the customer rejected that suggestion or expressed strong frustration in the chat session, we could infer that our treatment label for Case A was incorrect.',
+    },
+    takeawayIntro:
+      'From this experience, I realized that the key to successfully leveraging AI comes down to two things:',
+    pillars: [
+      {
+        index: '01',
+        title: 'Data',
+      },
+      {
+        index: '02',
+        title: 'How you understand that data',
+        detail:
+          'At Omni, we call this the semantic layer — and recently it\'s come up a lot under the buzzword "ontology" in the data community.',
+      },
+    ] as AboutPillar[],
+    closing:
+      'Regardless of what you want to call it, your differentiator in an AI world is a combination of the data you have and how effectively you are able to use it.',
   },
 
   blog: [
