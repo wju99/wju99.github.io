@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ContactEmailButton } from '@/components/contact-email-button';
 import { HeroNav } from '@/components/hero-nav';
-import { LincolnMemorialCanvas } from '@/components/lincoln-memorial-canvas';
+import { JarvisHudCanvas } from '@/components/jarvis-hud-canvas';
 import { ReadingProgress } from '@/components/reading-progress';
 import { SiteFooter } from '@/components/site-footer';
 import { siteConfig } from '@/lib/site';
@@ -12,7 +12,7 @@ export default function HomePage() {
       <ReadingProgress />
 
       <main id="top">
-        {/* Full-viewport hero with centered top navigation and 3D ASCII Lincoln Memorial */}
+        {/* Full-viewport hero with centered top navigation and 3D ASCII J.A.R.V.I.S. HUD */}
         <section
           aria-label="Introduction"
           className="flex min-h-svh flex-col justify-between overflow-x-clip py-5 text-meta sm:py-7"
@@ -22,9 +22,9 @@ export default function HomePage() {
             <HeroNav />
           </header>
 
-          {/* Centerpiece: interactive 3D ASCII Lincoln Memorial */}
+          {/* Centerpiece: interactive 3D ASCII J.A.R.V.I.S. holographic interface */}
           <div className="flex grow items-center justify-center px-gutter py-6 sm:py-8">
-            <LincolnMemorialCanvas />
+            <JarvisHudCanvas />
           </div>
 
           {/* Bottom lockup: personal wordmark and bio */}

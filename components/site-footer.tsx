@@ -1,41 +1,43 @@
 import { siteConfig } from '@/lib/site';
 
 /**
- * Tiny crisp-edge pixel silhouette of the Lincoln Memorial —
- * a subtle Washington, D.C. motif mirroring sfdata.com's footer detail.
+ * Minimal concentric HUD core pixel motif echoing the J.A.R.V.I.S. hero centerpiece.
  */
-function LincolnMemorialPixelMotif() {
+function JarvisCorePixelMotif() {
   return (
     <svg
       viewBox="0 0 64 19"
       aria-hidden="true"
       shapeRendering="crispEdges"
-      className="w-12 text-muted/85 sm:w-14"
+      className="w-12 text-muted/80 sm:w-14"
     >
-      {/* Stepped attic parapet roof (Mercor light blue accent) */}
-      <rect x="20" y="4" width="24" height="2" className="fill-mercor" />
+      {/* Side HUD brackets */}
+      <rect x="14" y="6" width="1" height="7" fill="currentColor" opacity="0.55" />
+      <rect x="15" y="5" width="2" height="1" fill="currentColor" opacity="0.55" />
+      <rect x="15" y="13" width="2" height="1" fill="currentColor" opacity="0.55" />
 
-      {/* Classical entablature & cornice */}
-      <rect x="15" y="6" width="34" height="2" fill="currentColor" />
+      <rect x="49" y="6" width="1" height="7" fill="currentColor" opacity="0.55" />
+      <rect x="47" y="5" width="2" height="1" fill="currentColor" opacity="0.55" />
+      <rect x="47" y="13" width="2" height="1" fill="currentColor" opacity="0.55" />
 
-      {/* Fluted Doric colonnade */}
-      <rect x="17" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="21" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="25" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="29" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="33" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="37" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="41" y="8" width="2" height="6" fill="currentColor" />
-      <rect x="45" y="8" width="2" height="6" fill="currentColor" />
+      {/* Outer orbital ring */}
+      <rect x="28" y="3" width="8" height="1" className="fill-mercor-light" />
+      <rect x="28" y="15" width="8" height="1" className="fill-mercor-light" />
+      <rect x="25" y="6" width="1" height="7" className="fill-mercor-light" />
+      <rect x="38" y="6" width="1" height="7" className="fill-mercor-light" />
+      <rect x="26" y="4" width="2" height="1" fill="currentColor" opacity="0.65" />
+      <rect x="36" y="4" width="2" height="1" fill="currentColor" opacity="0.65" />
+      <rect x="26" y="14" width="2" height="1" fill="currentColor" opacity="0.65" />
+      <rect x="36" y="14" width="2" height="1" fill="currentColor" opacity="0.65" />
 
-      {/* Stepped stylobate plinth */}
-      <rect x="13" y="14" width="38" height="1" fill="currentColor" />
-      <rect x="10" y="15" width="44" height="1" fill="currentColor" />
+      {/* Pulsing Mercor blue core */}
+      <rect x="30" y="7" width="4" height="5" className="fill-mercor" />
+      <rect x="29" y="8" width="6" height="3" className="fill-mercor" />
+      <rect x="31" y="9" width="2" height="1" fill="#f7f9fc" />
 
-      {/* Subtle Reflecting Pool accent */}
-      <rect x="18" y="17" width="8" height="1" className="fill-mercor-light" />
-      <rect x="28" y="17" width="8" height="1" className="fill-mercor" />
-      <rect x="38" y="17" width="8" height="1" className="fill-mercor-light" />
+      {/* Horizontal telemetry hairlines */}
+      <rect x="19" y="9" width="4" height="1" fill="currentColor" opacity="0.45" />
+      <rect x="41" y="9" width="4" height="1" fill="currentColor" opacity="0.45" />
     </svg>
   );
 }
@@ -51,7 +53,7 @@ export function SiteFooter() {
       </div>
 
       <div className="flex items-center justify-center">
-        <LincolnMemorialPixelMotif />
+        <JarvisCorePixelMotif />
       </div>
 
       <div className="flex flex-col items-end text-right">

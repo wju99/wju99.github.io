@@ -18,8 +18,8 @@ export const siteConfig = {
   email: 'hello@example.com',
 
   location: {
-    line1: 'Lincoln Memorial Circle',
-    line2: 'Washington, D.C.',
+    line1: 'Washington, D.C.',
+    line2: 'United States',
   },
 
   nav: [
