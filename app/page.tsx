@@ -161,6 +161,8 @@ export default function HomePage() {
                   <li key={link.label}>
                     <a
                       href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="no-prose-link interactive-press text-muted underline-offset-4 transition-colors hover:text-mercor-deep hover:underline hover:decoration-mercor"
                     >
                       {link.label}

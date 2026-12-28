@@ -26,7 +26,7 @@ export const siteConfig = {
   tagline: 'Building AI agents for Growth',
   description: 'Will Ju — Building AI agents for Growth.',
   url: 'https://wju99.github.io',
-  email: 'hello@example.com',
+  email: 'willju88@gmail.com',
 
   location: {
     line1: 'Washington, D.C.',
@@ -91,8 +91,6 @@ export const siteConfig = {
   ] as ScaffoldRow[],
 
   links: [
-    { label: 'GitHub', href: '#' },
-    { label: 'LinkedIn', href: '#' },
-    { label: 'X', href: '#' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/william-l-ju/' },
   ] as NavItem[],
 };
