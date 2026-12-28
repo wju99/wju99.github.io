@@ -149,10 +149,11 @@ export default function HomePage() {
             </ul>
           </section>
 
-          {/* Contact scaffold */}
-          <section id="contact" className="scroll-mt-16">
-            <h2>Contact</h2>
-            <div className="mt-4 flex flex-col gap-5">
+          {/* Chat section */}
+          <section id="chat" className="scroll-mt-16">
+            <h2>Chat</h2>
+            <p className="!mb-5 text-ink/85">{siteConfig.chat.note}</p>
+            <div className="flex flex-col gap-4">
               <div>
                 <ContactEmailButton />
               </div>

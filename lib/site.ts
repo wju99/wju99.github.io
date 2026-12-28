@@ -36,7 +36,7 @@ export const siteConfig = {
   nav: [
     { label: 'About', href: '#about' },
     { label: 'Blog', href: '#blog' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Chat', href: '#chat' },
   ] as NavItem[],
 
   about: {
@@ -89,6 +89,10 @@ export const siteConfig = {
     { id: 'post-1', title: 'Blog post title 01', meta: 'Date' },
     { id: 'post-2', title: 'Blog post title 02', meta: 'Date' },
   ] as ScaffoldRow[],
+
+  chat: {
+    note: 'hmu on LinkedIn or email for a quick coffee chat',
+  },
 
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/william-l-ju/' },
