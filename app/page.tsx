@@ -121,8 +121,12 @@ export default function HomePage() {
             ))}
           </ol>
 
-          <p className="!mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
+          <p className="!mb-5 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
             {about.closing}
+          </p>
+
+          <p className="!mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
+            {about.currentRole}
           </p>
 
           {/* Blog scaffold */}
