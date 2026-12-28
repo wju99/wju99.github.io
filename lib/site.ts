@@ -10,11 +10,6 @@ export interface ScaffoldRow {
   href?: string;
 }
 
-export interface ProjectGroup {
-  category: string;
-  items: ScaffoldRow[];
-}
-
 /**
  * Central scaffold configuration.
  * Replace placeholder strings below with your own personal content.
@@ -28,17 +23,16 @@ export const siteConfig = {
 
   location: {
     timezone: 'America/New_York',
-    coordinates: '38.8895° N, 77.0353° W',
-    line1: 'National Mall',
+    coordinates: '38.8893° N, 77.0502° W',
+    line1: 'Lincoln Memorial Circle',
     line2: 'Washington, D.C.',
   },
 
   nav: [
-    { label: 'Work', href: '/work' },
     { label: 'About', href: '#about' },
     { label: 'Writing', href: '#writing' },
     { label: 'Contact', href: '#contact' },
-  ] satisfies NavItem[],
+  ] as NavItem[],
 
   about: {
     heading: 'Heading placeholder',
@@ -57,34 +51,10 @@ export const siteConfig = {
     ],
   },
 
-  selectedWork: [
-    { id: 'project-1', title: 'Project title 01', meta: 'Role · Year', href: '/work' },
-    { id: 'project-2', title: 'Project title 02', meta: 'Role · Year', href: '/work' },
-    { id: 'project-3', title: 'Project title 03', meta: 'Role · Year', href: '/work' },
-  ] as ScaffoldRow[],
-
   writing: [
     { id: 'note-1', title: 'Essay or note title 01', meta: 'Date' },
     { id: 'note-2', title: 'Essay or note title 02', meta: 'Date' },
   ] as ScaffoldRow[],
-
-  workGroups: [
-    {
-      category: 'Selected Projects',
-      items: [
-        { id: 'work-1', title: 'Project title 01', meta: 'Category · Year' },
-        { id: 'work-2', title: 'Project title 02', meta: 'Category · Year' },
-        { id: 'work-3', title: 'Project title 03', meta: 'Category · Year' },
-      ],
-    },
-    {
-      category: 'Experience',
-      items: [
-        { id: 'exp-1', title: 'Role title 01', meta: 'Organization · Dates' },
-        { id: 'exp-2', title: 'Role title 02', meta: 'Organization · Dates' },
-      ],
-    },
-  ] as ProjectGroup[],
 
   links: [
     { label: 'GitHub', href: '#' },

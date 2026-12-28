@@ -1,12 +1,10 @@
-import Link from 'next/link';
 import { siteConfig } from '@/lib/site';
 
 /**
- * Tiny crisp-edge pixel silhouette of the National Mall horizon
- * (Lincoln Memorial, Reflecting Pool, Washington Monument) —
- * a subtle Washington, D.C. nod mirroring sfdata.com's footer motif.
+ * Tiny crisp-edge pixel silhouette of the Lincoln Memorial —
+ * a subtle Washington, D.C. motif mirroring sfdata.com's footer detail.
  */
-function NationalMallPixelMotif() {
+function LincolnMemorialPixelMotif() {
   return (
     <svg
       viewBox="0 0 64 19"
@@ -14,32 +12,30 @@ function NationalMallPixelMotif() {
       shapeRendering="crispEdges"
       className="w-12 text-muted/85 sm:w-14"
     >
-      {/* Lincoln Memorial (left) */}
-      <rect x="6" y="12" width="11" height="1" fill="currentColor" />
-      <rect x="7" y="13" width="1" height="3" fill="currentColor" />
-      <rect x="9" y="13" width="1" height="3" fill="currentColor" />
-      <rect x="11" y="13" width="1" height="3" fill="currentColor" />
-      <rect x="13" y="13" width="1" height="3" fill="currentColor" />
-      <rect x="15" y="13" width="1" height="3" fill="currentColor" />
-      <rect x="5" y="16" width="13" height="1" fill="currentColor" />
+      {/* Stepped attic parapet roof (Mercor light blue accent) */}
+      <rect x="20" y="4" width="24" height="2" className="fill-mercor" />
 
-      {/* Reflecting Pool ripples (Mercor light blue accent) */}
-      <rect x="20" y="16" width="4" height="1" className="fill-mercor" />
-      <rect x="26" y="16" width="5" height="1" className="fill-mercor-light" />
-      <rect x="33" y="16" width="4" height="1" className="fill-mercor" />
+      {/* Classical entablature & cornice */}
+      <rect x="15" y="6" width="34" height="2" fill="currentColor" />
 
-      {/* Washington Monument obelisk (center-right) */}
-      <rect x="44" y="2" width="1" height="1" className="fill-mercor" />
-      <rect x="43" y="3" width="3" height="1" className="fill-mercor" />
-      <rect x="43" y="4" width="3" height="12" fill="currentColor" />
-      <rect x="41" y="16" width="7" height="1" fill="currentColor" />
+      {/* Fluted Doric colonnade */}
+      <rect x="17" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="21" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="25" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="29" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="33" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="37" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="41" y="8" width="2" height="6" fill="currentColor" />
+      <rect x="45" y="8" width="2" height="6" fill="currentColor" />
 
-      {/* Quiet Mall trees / east horizon */}
-      <rect x="52" y="14" width="2" height="2" fill="currentColor" opacity="0.6" />
-      <rect x="56" y="13" width="2" height="3" fill="currentColor" opacity="0.5" />
+      {/* Stepped stylobate plinth */}
+      <rect x="13" y="14" width="38" height="1" fill="currentColor" />
+      <rect x="10" y="15" width="44" height="1" fill="currentColor" />
 
-      {/* Baseline */}
-      <rect x="3" y="17" width="58" height="1" fill="currentColor" opacity="0.35" />
+      {/* Subtle Reflecting Pool accent */}
+      <rect x="18" y="17" width="8" height="1" className="fill-mercor-light" />
+      <rect x="28" y="17" width="8" height="1" className="fill-mercor" />
+      <rect x="38" y="17" width="8" height="1" className="fill-mercor-light" />
     </svg>
   );
 }
@@ -55,16 +51,16 @@ export function SiteFooter() {
       </div>
 
       <div className="flex items-center justify-center">
-        <NationalMallPixelMotif />
+        <LincolnMemorialPixelMotif />
       </div>
 
       <div className="flex flex-col items-end text-right">
-        <Link
-          href="/work"
+        <a
+          href="#top"
           className="transition-colors hover:text-mercor-deep"
         >
-          Work Index
-        </Link>
+          Back to top &uarr;
+        </a>
         <span>
           &copy; {year} {siteConfig.name}
         </span>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ContactEmailButton } from '@/components/contact-email-button';
 import { DcClock } from '@/components/dc-clock';
 import { HeroNav } from '@/components/hero-nav';
-import { NationalMallCanvas } from '@/components/national-mall-canvas';
+import { LincolnMemorialCanvas } from '@/components/lincoln-memorial-canvas';
 import { ReadingProgress } from '@/components/reading-progress';
 import { SiteFooter } from '@/components/site-footer';
 import { siteConfig } from '@/lib/site';
@@ -12,26 +12,33 @@ export default function HomePage() {
     <>
       <ReadingProgress />
 
-      <main>
-        {/* Full-viewport hero mirroring sfdata.com's serene breathing room */}
+      <main id="top">
+        {/* Full-viewport hero with top-center navigation and 3D ASCII Lincoln Memorial */}
         <section
           aria-label="Introduction"
           className="flex min-h-svh flex-col justify-between overflow-x-clip py-5 text-meta sm:py-7"
         >
-          {/* Top bar: live D.C. clock left, Washington Monument coordinates right (no night mode switch) */}
-          <header className="hero-enter flex items-center justify-between gap-4 px-gutter text-micro">
-            <DcClock />
-            <span className="tabular-nums text-muted">
+          {/* Top bar: live D.C. clock left, About/Writing/Contact centered, coordinates right */}
+          <header className="hero-enter grid grid-cols-2 items-center gap-y-2.5 px-gutter text-micro sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+            <div className="justify-self-start">
+              <DcClock />
+            </div>
+
+            <div className="order-3 col-span-2 justify-self-center sm:order-2 sm:col-span-1">
+              <HeroNav />
+            </div>
+
+            <span className="order-2 justify-self-end tabular-nums text-muted sm:order-3">
               {siteConfig.location.coordinates}
             </span>
           </header>
 
-          {/* Centerpiece: interactive 3D ASCII Washington Monument & National Mall */}
+          {/* Centerpiece: interactive 3D ASCII Lincoln Memorial */}
           <div className="flex grow items-center justify-center px-gutter py-6 sm:py-8">
-            <NationalMallCanvas />
+            <LincolnMemorialCanvas />
           </div>
 
-          {/* Bottom lockup: personal typographic wordmark (no company logo) + primary nav */}
+          {/* Bottom lockup: personal typographic wordmark (no company logo) */}
           <div
             className="hero-enter flex items-end justify-between gap-4 px-gutter text-lede"
             style={{ animationDelay: '80ms' }}
@@ -46,8 +53,6 @@ export default function HomePage() {
               </Link>
               <p className="text-pretty text-muted">{siteConfig.tagline}</p>
             </div>
-
-            <HeroNav />
           </div>
         </section>
 
@@ -77,52 +82,6 @@ export default function HomePage() {
               ))}
             </section>
           ))}
-
-          {/* Selected work list scaffold */}
-          <section id="work" className="scroll-mt-16">
-            <h2>Selected work</h2>
-            <ul className="divide-y divide-hairline border-y border-hairline">
-              {siteConfig.selectedWork.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={item.href ?? '/work'}
-                    className="no-prose-link group flex items-baseline justify-between gap-4 py-3.5 transition-colors"
-                  >
-                    <span className="font-serif text-lede text-ink transition-colors group-hover:text-mercor-deep">
-                      {item.title}
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2 text-byline text-muted">
-                      <span>{item.meta}</span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block text-mercor transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-mercor-deep"
-                      >
-                        &rarr;
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
-              <Link
-                href="/work"
-                id="view-all-work-link"
-                className="no-prose-link interactive-press group inline-flex items-baseline gap-2 font-serif text-heading text-ink"
-              >
-                <span className="underline decoration-mercor decoration-1 underline-offset-4 transition-colors group-hover:text-mercor-deep group-hover:decoration-mercor-deep group-hover:decoration-2">
-                  View all work
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block text-mercor transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-mercor-deep"
-                >
-                  &rarr;
-                </span>
-              </Link>
-            </div>
-          </section>
 
           {/* Writing / notes scaffold */}
           <section id="writing" className="scroll-mt-16">
