@@ -122,7 +122,9 @@ export default function HomePage() {
             {about.currentRole}
           </p>
 
-          <p className="!mb-0 text-ink/85">{about.whatsNext}</p>
+          <p className="!mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
+            {about.whatsNext}
+          </p>
 
           {/* Blog section */}
           <section id="blog" className="scroll-mt-16">
