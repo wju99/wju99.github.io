@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-const TARGET_PATH = '/blog/how-to-create-an-ai-agent-for-your-business/';
+const TARGET_PATH = '/blog/how-to-build-an-ai-agent-for-your-business/';
 
 export const metadata: Metadata = {
-  title: 'How to create an AI agent for your business',
+  title: 'How to build an AI agent for your business',
   robots: { index: false, follow: true },
 };
 
@@ -17,7 +17,7 @@ export default function LegacyBlogRedirectPage() {
         href={TARGET_PATH}
         className="text-ink underline decoration-mercor underline-offset-4 hover:text-mercor-deep"
       >
-        Continue to &quot;How to create an AI agent for your business&quot; &rarr;
+        Continue to &quot;How to build an AI agent for your business&quot; &rarr;
       </Link>
     </main>
   );
