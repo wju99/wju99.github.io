@@ -42,11 +42,11 @@ export const siteConfig = {
   about: {
     heading: 'About',
     intro:
-      "Hi, my name is Will, and I've had a pretty strange journey. From leaving business school in my junior year to study CS, to quitting my first job to try to build a better Airbnb, to being a startup consultant, and now building AI agents - my path here has been a nontraditional one. Taking the unconventional route has been the story of most of my life. Keep scrolling to see how I got into building AI agents and why I joined Omni.",
+      "Hi, my name is Will, and I've had a pretty strange journey. From leaving business school in my junior year to study CS, to quitting my first job to try to build a better Airbnb, to being a startup consultant, and now building AI agents, my path here has been a nontraditional one. Taking the unconventional route has been the story of most of my life. Keep scrolling to see how I got into building AI agents and why I joined Omni.",
     storyHeading: 'Story',
     lead: 'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in Legal AI and solve one of its most challenging problems: understanding how one case relates to another. As Clio expanded its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
     challengeIntro:
-      'It quickly became apparent that the biggest challenge was evaluation. LLMs are inherently non-deterministic, and so are legal treatments - show the same two cases to different lawyers, and you might get different opinions on their relationship.',
+      'It quickly became apparent that the biggest challenge was evaluation. LLMs are inherently non-deterministic, and so are legal treatments. Show the same two cases to different lawyers, and you might get different opinions on their relationship.',
     approachesIntro: 'I started with a combined approach:',
     approaches: [
       {
@@ -73,13 +73,13 @@ export const siteConfig = {
         index: '01',
         title: 'Data',
         detail:
-          "A mix of proprietary data no one else has and third-party data from vendors - without the underlying data, there's nothing to work with.",
+          "A mix of proprietary data no one else has and third-party data from vendors. Without the underlying data, there's nothing to work with.",
       },
       {
         index: '02',
         title: 'How you understand that data',
         detail:
-          'At Omni, we call this the semantic layer - and recently it\'s come up a lot as "ontology" in the data community.',
+          'At Omni, we call this the semantic layer, and recently it\'s come up a lot as "ontology" in the data community.',
       },
     ] as AboutPillar[],
     closing:
@@ -87,7 +87,7 @@ export const siteConfig = {
     currentRole:
       "This is why I joined Omni. We're solving how teams make sense of their own data, and how to enable AI agents to understand it and work within a company's context.",
     whatsNext:
-      "I've decided to document more of what I'm working on in 2027 - stay tuned to see what kinds of cool stuff I'm building at Omni as well as my personal takes on different topics of interest.",
+      "I've decided to document more of what I'm working on in 2027. Stay tuned to see what kinds of cool stuff I'm building at Omni as well as my personal takes on different topics of interest.",
   },
 
   blog: [

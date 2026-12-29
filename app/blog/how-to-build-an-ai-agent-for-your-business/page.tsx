@@ -87,7 +87,7 @@ export default function HowToBuildAiAgentPost() {
               How to build an AI agent for your business
             </h1>
             <p className="text-[1.0625rem] leading-[1.65] font-light text-pretty text-muted sm:text-[1.125rem]">
-              A guide to designing reliable, self-improving AI agents - grounded in a real tour scheduling example.
+              A guide to designing reliable, self-improving AI agents, grounded in a real tour scheduling example.
             </p>
           </header>
 
@@ -141,7 +141,7 @@ export default function HowToBuildAiAgentPost() {
               <h2>01. The underlying data your agent needs</h2>
 
               <p className="text-ink/85">
-                Before writing any agent code, map out the exact data the agent needs to do its job. For our tour scheduling agent, that comes down to four buckets - all linked by shared IDs (<code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">lead_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">property_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">unit_id</code>) so the agent sees one connected picture instead of isolated fragments:
+                Before writing any agent code, map out the exact data the agent needs to do its job. For our tour scheduling agent, that comes down to four buckets, all linked by shared IDs (<code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">lead_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">property_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">unit_id</code>) so the agent sees one connected picture instead of isolated fragments:
               </p>
 
               {/* Required data table */}
@@ -225,7 +225,7 @@ export default function HowToBuildAiAgentPost() {
                     Episodic memory
                   </span>
                   <span className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">What happened previously with this lead.</span> Past interactions tied to <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">lead_id</code> - summarized call transcripts, previous tour reschedules, and extracted preferences (&quot;has a 30 lb dog&quot;, &quot;prefers late afternoon slots&quot;). This prevents the customer from having to repeat themselves across channels.
+                    <span className="font-medium text-ink">What happened previously with this lead.</span> Past interactions tied to <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">lead_id</code>, including summarized call transcripts, previous tour reschedules, and extracted preferences (&quot;has a 30 lb dog&quot;, &quot;prefers late afternoon slots&quot;). This prevents the customer from having to repeat themselves across channels.
                   </span>
                 </li>
                 <li className="grid gap-1.5 py-4 sm:grid-cols-[10.5rem_1fr] sm:items-baseline sm:gap-5">

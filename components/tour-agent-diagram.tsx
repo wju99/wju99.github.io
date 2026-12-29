@@ -378,7 +378,7 @@ export function TourAgentDiagram() {
         </svg>
       </div>
       <figcaption className="mt-3 font-mono text-micro text-muted">
-        Figure 1 - End-to-end runtime architecture for a property management tour scheduling agent.
+        Figure 1: End-to-end runtime architecture for a property management tour scheduling agent.
       </figcaption>
     </figure>
   );
