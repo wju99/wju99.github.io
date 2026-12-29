@@ -217,7 +217,7 @@ export default function HowToIntegrateAiPost() {
               </p>
 
               <p className="text-ink/85">
-                Notice why a plain FAQ bot fails here: the first half of the message requires <span className="font-medium text-ink">unstructured policy retrieval</span> scoped to the right property, while the second half requires <span className="font-medium text-ink">live structured reads and a validated state mutation</span> across a calendar and CRM. Here is how the runtime handles both in one coordinated pass:
+                A plain FAQ bot fails here. The first half of the message requires <span className="font-medium text-ink">unstructured policy retrieval</span> scoped to the right property, while the second half requires <span className="font-medium text-ink">live structured reads and a validated state mutation</span> across a calendar and CRM. Here is how the runtime handles both in one coordinated pass:
               </p>
 
               <TourAgentDiagram />
