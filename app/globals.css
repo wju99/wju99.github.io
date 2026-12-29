@@ -107,9 +107,9 @@ body {
 .prose-editorial h2 {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: var(--text-heading);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: -0.025em;
   text-wrap: balance;
   margin: 4rem 0 1.25rem;
   color: var(--color-ink);

@@ -58,10 +58,8 @@ export default function HomePage() {
             {about.heading}
           </h1>
 
-          {/* Editorial lead */}
-          <p className="!mb-8 text-[1.0625rem] leading-[1.68] tracking-[-0.01em] text-ink sm:text-[1.125rem]">
-            {about.lead}
-          </p>
+          {/* Opening paragraph */}
+          <p className="text-ink/85">{about.lead}</p>
 
           {/* The evaluation challenge */}
           <p className="text-ink/85">{about.challengeIntro}</p>
