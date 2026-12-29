@@ -179,10 +179,6 @@ export default function HowToIntegrateAiPost() {
 
               <h3>Choosing the right storage approach</h3>
 
-              <p className="text-ink/85">
-                You do not need to rebuild your stack to store this data. Each approach solves a different part of the problem:
-              </p>
-
               <div className="my-7 divide-y divide-hairline border-y border-hairline">
                 <div className="grid gap-1.5 py-4 sm:grid-cols-[12.5rem_1fr] sm:items-baseline sm:gap-5">
                   <span className="font-mono text-micro font-medium text-mercor-deep">
