@@ -85,7 +85,7 @@ export default function HowToIntegrateAiPost() {
               How to integrate AI into your business
             </h1>
             <p className="text-[1.0625rem] leading-[1.65] font-light text-pretty text-muted sm:text-[1.125rem]">
-              A practical technical guide to preparing your existing data stack and designing reliable, self-improving AI agents - grounded in a real tour scheduling example.
+              A guide to designing reliable, self-improving AI agents - grounded in a real tour scheduling example.
             </p>
           </header>
 
