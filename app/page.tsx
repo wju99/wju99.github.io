@@ -127,21 +127,41 @@ export default function HomePage() {
             {about.currentRole}
           </p>
 
-          {/* Blog scaffold */}
+          {/* Blog section */}
           <section id="blog" className="scroll-mt-16">
             <h2>Blog</h2>
             <ul className="divide-y divide-hairline border-y border-hairline">
               {siteConfig.blog.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-baseline justify-between gap-4 py-3.5"
-                >
-                  <span className="text-lede font-normal tracking-[-0.01em] text-ink">
-                    {item.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-micro text-muted">
-                    {item.meta}
-                  </span>
+                <li key={item.id}>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      id={`blog-post-${item.id}`}
+                      className="no-prose-link group flex items-baseline justify-between gap-4 py-3.5 transition-colors"
+                    >
+                      <span className="text-lede font-normal tracking-[-0.01em] text-ink transition-colors group-hover:text-mercor-deep">
+                        {item.title}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2 font-mono text-micro text-muted">
+                        <span>{item.meta}</span>
+                        <span
+                          aria-hidden="true"
+                          className="inline-block text-mercor transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-mercor-deep"
+                        >
+                          &rarr;
+                        </span>
+                      </span>
+                    </Link>
+                  ) : (
+                    <div className="flex items-baseline justify-between gap-4 py-3.5">
+                      <span className="text-lede font-normal tracking-[-0.01em] text-ink">
+                        {item.title}
+                      </span>
+                      <span className="shrink-0 font-mono text-micro text-muted">
+                        {item.meta}
+                      </span>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

@@ -86,8 +86,12 @@ export const siteConfig = {
   },
 
   blog: [
-    { id: 'post-1', title: 'Blog post title 01', meta: 'Date' },
-    { id: 'post-2', title: 'Blog post title 02', meta: 'Date' },
+    {
+      id: 'how-to-integrate-ai-into-your-business',
+      title: 'How to integrate AI into your business',
+      meta: 'Dec 2026',
+      href: '/blog/how-to-integrate-ai-into-your-business',
+    },
   ] as ScaffoldRow[],
 
   chat: {
