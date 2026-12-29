@@ -48,10 +48,28 @@ export default function HomePage() {
           {/* Larger intro paragraph that fades out as you scroll into the story */}
           <p
             data-scroll-fade="lead"
-            className="!mb-24 text-[1.1875rem] leading-[1.6] font-light tracking-[-0.015em] text-pretty text-ink sm:!mb-32 sm:text-[1.3125rem]"
+            className="!mb-12 text-[1.1875rem] leading-[1.6] font-light tracking-[-0.015em] text-pretty text-ink sm:!mb-14 sm:text-[1.3125rem]"
           >
             {about.intro}
           </p>
+
+          {/* Archival childhood photo */}
+          <figure className="mx-auto mb-16 max-w-[360px] sm:mb-24">
+            <div className="overflow-hidden border border-hairline bg-white p-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/young-will.jpg"
+                alt="Young William sitting on a baseball dugout bench wearing an E cap with his hands in his pockets"
+                width={420}
+                height={415}
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-center font-mono text-micro text-muted">
+              Young William (colorized 2011)
+            </figcaption>
+          </figure>
 
           {/* Opening paragraph */}
           <p className="text-ink/85">{about.lead}</p>
