@@ -56,7 +56,7 @@ export const siteConfig = {
       {
         label: 'LLM judge',
         detail:
-          'LLM as a judge using a more intelligent model to review sample set.',
+          'LLM as a judge using a more intelligent model to review sample sets.',
       },
     ] as AboutApproach[],
     bottleneck:
