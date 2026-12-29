@@ -223,7 +223,7 @@ export default function HowToIntegrateAiPost() {
               <TourAgentDiagram />
 
               <p className="text-ink/85">
-                The key takeaway from the diagram is how little of the system is &quot;just the LLM.&quot; The model is the reasoning engine in Step 3, but reliability comes from the surrounding plumbing: structured context assembly before the prompt, guardrails on tool calls, and asynchronous trace logging after execution.
+                The key takeaway from the diagram is how little of the system is &quot;just the LLM.&quot; The model is the brain, but reliability comes from structured context assembly before the prompt, guardrails on tool calls, and asynchronous trace logging after execution.
               </p>
             </section>
 
