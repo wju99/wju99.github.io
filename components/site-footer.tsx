@@ -43,13 +43,10 @@ function JarvisCorePixelMotif() {
 }
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-gutter py-7 text-micro text-muted">
       <div className="flex flex-col">
         <span>{siteConfig.location.line1}</span>
-        <span>{siteConfig.location.line2}</span>
       </div>
 
       <div className="flex items-center justify-center">
@@ -63,9 +60,6 @@ export function SiteFooter() {
         >
           Back to top &uarr;
         </a>
-        <span>
-          &copy; {year} {siteConfig.name}
-        </span>
       </div>
     </footer>
   );
