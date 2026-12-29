@@ -71,6 +71,11 @@ export default function HomePage() {
             </figcaption>
           </figure>
 
+          {/* Story subheading */}
+          <h3 className="!mt-0 !mb-5 !text-heading !font-normal tracking-[-0.02em] text-ink">
+            {about.storyHeading}
+          </h3>
+
           {/* Opening paragraph */}
           <p className="text-ink/85">{about.lead}</p>
 
