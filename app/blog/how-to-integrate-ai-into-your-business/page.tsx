@@ -198,22 +198,13 @@ export default function HowToIntegrateAiPost() {
                     NoSQL + Embeddings
                   </span>
                   <span className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Best for fast-start unstructured context.</span> A lightweight document store with vector embeddings lets you ingest call transcripts, customer Q&amp;A, and policies for semantic search without standing up a full analytics stack.
-                  </span>
-                </div>
-
-                <div className="grid gap-1.5 py-4 sm:grid-cols-[12.5rem_1fr] sm:items-baseline sm:gap-5">
-                  <span className="font-mono text-micro font-medium text-mercor-deep">
-                    Synced Data Warehouse
-                  </span>
-                  <span className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Best for analytics, history, and evals.</span> Periodically copies CRM records, transcripts, and agent traces into one place so funnel reporting and offline evaluation never slow down live operations.
+                    <span className="font-medium text-ink">Best for unstructured context &amp; traces.</span> A lightweight document store (or a single Postgres DB with <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">pgvector</code> and <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">jsonb</code>) lets you store call transcripts, policies, customer Q&amp;A, and agent traces for semantic search and evaluation without overbuilding.
                   </span>
                 </div>
               </div>
 
               <p className="text-ink/85">
-                Start simple: keep live state in your operational DB, add a NoSQL/document store with embeddings for unstructured context, and layer in a synced warehouse once you need cross-channel analytics and large-scale trace evaluation.
+                Start simple: keep live state in your operational DB (or sync your existing SaaS tools into one Postgres database) and store unstructured text alongside vector embeddings for semantic lookup.
               </p>
             </section>
 
@@ -341,7 +332,7 @@ export default function HowToIntegrateAiPost() {
                     Read-only DB users
                   </span>
                   <span className="text-pretty text-ink/85">
-                    Any tool that reads availability, pricing, lead records, or warehouse analytics should authenticate with a dedicated <span className="font-medium text-ink">read-only database role</span> scoped strictly to the views it needs. Even under prompt injection or malformed tool arguments, a read-only credential makes unauthorized writes impossible at the database layer.
+                    Any tool that reads availability, pricing, lead records, or historical logs should authenticate with a dedicated <span className="font-medium text-ink">read-only database role</span> scoped strictly to the views it needs. Even under prompt injection or malformed tool arguments, a read-only credential makes unauthorized writes impossible at the database layer.
                   </span>
                 </li>
                 <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
@@ -413,7 +404,7 @@ export default function HowToIntegrateAiPost() {
               </div>
 
               <p className="text-ink/85">
-                Once those flagged traces land in your warehouse or log store, closing the loop becomes a disciplined engineering cycle rather than prompt-tweaking guesswork:
+                Once those flagged traces land in your trace store, closing the loop becomes a disciplined engineering cycle rather than prompt-tweaking guesswork:
               </p>
 
               <ol className="my-7 divide-y divide-hairline border-y border-hairline">

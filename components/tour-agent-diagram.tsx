@@ -347,7 +347,7 @@ export function TourAgentDiagram() {
             05 · ASYNC PRODUCTION TRACES &amp; SELF-IMPROVEMENT LOOP
           </text>
           <text x="128" y="486" fill="#0b1d3a" fontSize="11.5" fontFamily="var(--font-sans)">
-            Logs input, retrieved doc IDs, SQL state, tool calls, reply, latency, and outcome to warehouse.
+            Logs input, retrieved doc IDs, SQL state, tool calls, reply, latency, and outcome to trace store.
           </text>
           <text x="128" y="505" fill="#586a87" fontSize="11" fontFamily="var(--font-sans)">
             Failure signals feed offline evals -&gt; tune prompts, metadata filters, embeddings, or source docs.
