@@ -131,7 +131,7 @@ export default function HowToIntegrateAiPost() {
             </p>
 
             <p className="text-ink/85">
-              To make both concrete, this post walks through a real example I broke down for him over lunch - a tour scheduling agent - though the same principles apply to agents and businesses broadly.
+              This post walks through a real example I talked through with him over lunch: a tour scheduling agent. The specifics are property management, but the same concepts apply to almost any business.
             </p>
 
             {/* SECTION 01: DATA INFRASTRUCTURE */}
