@@ -45,6 +45,14 @@ export default function HomePage() {
             {about.heading}
           </h1>
 
+          {/* Larger intro paragraph that fades out as you scroll into the story */}
+          <p
+            data-scroll-fade="lead"
+            className="!mb-24 text-[1.1875rem] leading-[1.6] font-light tracking-[-0.015em] text-pretty text-ink sm:!mb-32 sm:text-[1.3125rem]"
+          >
+            {about.intro}
+          </p>
+
           {/* Opening paragraph */}
           <p className="text-ink/85">{about.lead}</p>
 

@@ -41,6 +41,8 @@ export const siteConfig = {
 
   about: {
     heading: 'About',
+    intro:
+      "Hi, my name is Will, and I've got a pretty strange story. From leaving business school in my junior year to study CS, to quitting my first job to try to build a better Airbnb, to working as a startup consultant, and now building AI agents - my path here has been a non-traditional one. Taking the unconventional route has been the story of most of my life. Keep scrolling to see how I got into building AI agents and why I joined Omni.",
     lead: 'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in Legal AI and solve one of its most challenging problems: understanding how one case relates to another. As Clio expanded its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
     challengeIntro:
       'It quickly became apparent that the biggest challenge was evaluation. LLMs are inherently non-deterministic, and so are legal treatments - show the same two cases to different lawyers, and you might get different opinions on their relationship.',

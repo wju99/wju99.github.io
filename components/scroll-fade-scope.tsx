@@ -115,12 +115,16 @@ export function ScrollFadeScope({
         const layoutTop = rect.top - prevOffset;
         const layoutBottom = rect.bottom - prevOffset;
 
+        const isLead = el.dataset.scrollFade === 'lead';
+        const elTopExitStart = isLead ? vh * 0.42 : topExitStart;
+        const elTopExitEnd = isLead ? vh * 0.1 : topExitEnd;
+
         let bottomFactor = smoothstep(
           bottomEnterStart,
           bottomEnterEnd,
           layoutTop,
         );
-        let topFactor = smoothstep(topExitEnd, topExitStart, layoutBottom);
+        let topFactor = smoothstep(elTopExitEnd, elTopExitStart, layoutBottom);
 
         if (layoutTop < vh && layoutBottom > 0) {
           topFactor = Math.max(topFactor, topRelease);
