@@ -76,7 +76,7 @@ export const siteConfig = {
         index: '02',
         title: 'How you understand that data',
         detail:
-          'At Omni, we call this the semantic layer - and recently it\'s come up a lot under the buzzword "ontology" in the data community.',
+          'At Omni, we call this the semantic layer - and recently it\'s come up a lot as "ontology" in the data community.',
       },
     ] as AboutPillar[],
     closing:
