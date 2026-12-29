@@ -43,22 +43,22 @@ export const siteConfig = {
     heading: 'About',
     lead: 'In 2025, I joined the Content Engineering team at Clio. It was an exciting opportunity to work in Legal AI and solve one of its most challenging problems: understanding how one case relates to another. As Clio expanded its flagship product, Clio Work, to Canada, I was tasked with leading the development of an AI legal citator.',
     challengeIntro:
-      'It quickly became apparent that the biggest challenge in building an AI legal citator was evaluation. LLMs are inherently non-deterministic, and so are legal treatments - show the same two cases to different lawyers, and you might get different opinions on their relationship.',
+      'It quickly became apparent that the biggest challenge was evaluation. LLMs are inherently non-deterministic, and so are legal treatments - show the same two cases to different lawyers, and you might get different opinions on their relationship.',
     approachesIntro: 'I started with a combined approach:',
     approaches: [
       {
-        label: 'Human gold set',
+        label: 'Human review',
         detail:
-          'Contracted Canadian legal experts to label a gold set, then used it to refine the initial prototype.',
+          'Worked with Canadian legal experts to label an initial gold set and review weekly samples.',
       },
       {
         label: 'LLM judge',
         detail:
-          'Built an automated judge using a more intelligent model to periodically review and grade small output samples.',
+          'LLM as a judge using a more intelligent model to review sample set.',
       },
     ] as AboutApproach[],
     bottleneck:
-      'This approach hit a ceiling pretty quickly, with human review and the size of our gold set as the primary bottlenecks. We needed ways to determine correctness beyond having human experts label each output. The answer was leveraging real production traces.',
+      'This approach hit a ceiling quickly, with human review as the bottleneck. We needed ways to determine correctness beyond having human experts label each output. The answer was leveraging real production traces.',
     example: {
       label: 'Example · Production trace',
       body: 'If our AI recommended using Case A to strengthen an argument and the customer rejected that suggestion or expressed strong frustration in the chat session, we could infer that our treatment label for Case A was incorrect.',
