@@ -349,7 +349,7 @@ export default function HowToIntegrateAiPost() {
               <h2>05. Production traces and building a self-improving system</h2>
 
               <p className="text-ink/85">
-                Shipping the first version of an agent is Day 1, not the finish line. The single highest-leverage habit you can build into an AI system is logging a complete <span className="font-medium text-ink">production trace</span> - an &quot;AI flight recorder&quot; - for every interaction:
+                Shipping the first version of an agent is Day 1, not the finish line. Logging a complete <span className="font-medium text-ink">production trace</span> for every interaction gives you clear auditability and a foundation for self-improvement:
               </p>
 
               <pre className="my-7 overflow-x-auto border border-hairline bg-white/80 p-4 font-mono text-[0.78rem] leading-[1.6] text-ink sm:p-5">
@@ -357,7 +357,7 @@ export default function HowToIntegrateAiPost() {
               </pre>
 
               <p className="text-ink/85">
-                Notice that the trace stores not just the prompt and reply, but the exact document versions retrieved, vector similarity scores, structured state read at runtime, tool call outcomes, and - crucially - the <span className="font-medium text-ink">downstream business outcome</span> joined later via <code className="font-mono text-[0.82em] text-ink">lead_id</code>.
+                Notice that the trace stores not just the prompt and reply, but the exact document versions retrieved, vector similarity scores, structured state read at runtime, tool call outcomes, and the <span className="font-medium text-ink">downstream business outcome</span> joined later via <code className="font-mono text-[0.82em] text-ink">lead_id</code>.
               </p>
 
               <h3>Turning production signals into self-improvement</h3>
@@ -395,7 +395,7 @@ export default function HowToIntegrateAiPost() {
                     01
                   </span>
                   <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Cluster failures by root cause:</span> Separate knowledge gaps (missing or stale policy doc), retrieval errors (right doc existed, wrong chunk ranked), and reasoning/tool errors (right context provided, bad decision made).
+                    <span className="font-medium text-ink">Group failures by root cause:</span> Separate knowledge gaps (missing or stale policy doc), retrieval errors (right doc existed, wrong chunk ranked), and reasoning/tool errors (right context provided, bad decision made).
                   </div>
                 </li>
                 <li className="flex items-baseline gap-4 py-3.5">
@@ -414,19 +414,7 @@ export default function HowToIntegrateAiPost() {
                     <span className="font-medium text-ink">Promote failures into regression evals:</span> Turn every real production failure into a permanent test case in an offline eval suite (graded deterministically on tool calls and with an LLM judge on answer fidelity).
                   </div>
                 </li>
-                <li className="flex items-baseline gap-4 py-3.5">
-                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
-                    04
-                  </span>
-                  <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Gate every rollout:</span> Run the eval suite before shipping prompt, embedding, or model updates so fixing one edge case never silently breaks ten others.
-                  </div>
-                </li>
               </ol>
-
-              <p className="!mt-10 !mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
-                That is the real answer to &quot;Where do I start with AI in 2027?&quot; Start by connecting your operational state to your unstructured knowledge with shared IDs, put disciplined memory and infrastructure guardrails around one concrete workflow, and log every production trace so the system compounds in accuracy every week. Once that foundation exists for a single agent like tour scheduling, standing up the second and third agents across your business becomes dramatically faster.
-              </p>
             </section>
           </article>
 
