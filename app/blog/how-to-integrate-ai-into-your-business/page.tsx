@@ -178,32 +178,6 @@ export default function HowToIntegrateAiPost() {
                   </tbody>
                 </table>
               </div>
-
-              <h3>Choosing the right storage approach</h3>
-
-              <div className="my-7 divide-y divide-hairline border-y border-hairline">
-                <div className="grid gap-1.5 py-4 sm:grid-cols-[12.5rem_1fr] sm:items-baseline sm:gap-5">
-                  <span className="font-mono text-micro font-medium text-mercor-deep">
-                    Operational DB / CRM
-                  </span>
-                  <span className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Best for live, mutable state.</span> Keeps unit availability, calendar slots, and bookings fast, exact, and safe to read and write in real time.
-                  </span>
-                </div>
-
-                <div className="grid gap-1.5 py-4 sm:grid-cols-[12.5rem_1fr] sm:items-baseline sm:gap-5">
-                  <span className="font-mono text-micro font-medium text-mercor-deep">
-                    NoSQL + Embeddings
-                  </span>
-                  <span className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Best for unstructured context &amp; traces.</span> A lightweight document store (or a single Postgres DB with <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">pgvector</code> and <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">jsonb</code>) lets you store call transcripts, policies, customer Q&amp;A, and agent traces for semantic search and evaluation without overbuilding.
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-ink/85">
-                Start simple: keep live state in your operational DB (or sync your existing SaaS tools into one Postgres database) and store unstructured text alongside vector embeddings for semantic lookup.
-              </p>
             </section>
 
             {/* SECTION 02: ANATOMY OF AN AI AGENT */}
