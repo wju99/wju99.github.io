@@ -237,47 +237,6 @@ export default function HowToIntegrateAiPost() {
                   </span>
                 </li>
               </ul>
-
-              <h3>How the agent decides what goes into the prompt</h3>
-
-              <p className="text-ink/85">
-                Even with large context windows, dumping every policy doc, every past email, and every database table into the prompt degrades accuracy, increases latency, and creates competing instructions. Instead, the orchestrator constructs each prompt dynamically in a tight pipeline:
-              </p>
-
-              <ol className="my-7 divide-y divide-hairline border-y border-hairline">
-                <li className="flex items-baseline gap-4 py-3.5">
-                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
-                    01
-                  </span>
-                  <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Keep always-on rules minimal:</span> Only include core instructions and basic context (like today&apos;s date and who you&apos;re talking to) in every prompt to avoid bloat.
-                  </div>
-                </li>
-                <li className="flex items-baseline gap-4 py-3.5">
-                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
-                    02
-                  </span>
-                  <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Figure out what to look up:</span> First, read the message to see what the customer is actually asking for and which unit or time they mentioned. If they only asked about pets, look up the pet policy - don&apos;t waste prompt space pulling calendar availability.
-                  </div>
-                </li>
-                <li className="flex items-baseline gap-4 py-3.5">
-                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
-                    03
-                  </span>
-                  <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Filter before vector search:</span> Narrow your documents down first (for example, only active docs for Property P-12) before running vector search. That way you don&apos;t accidentally pull a pet policy from the wrong building or an outdated file.
-                  </div>
-                </li>
-                <li className="flex items-baseline gap-4 py-3.5">
-                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
-                    04
-                  </span>
-                  <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Rank, budget, and cite:</span> Keep only the top-k chunks that clear a relevance threshold, cap total retrieved tokens, and attach source IDs (<code className="font-mono text-[0.82em] text-ink">[doc:pet_policy_v2]</code>) so the model stays grounded and you can audit every answer later.
-                  </div>
-                </li>
-              </ol>
             </section>
 
             {/* SECTION 04: GUARDRAILS */}
