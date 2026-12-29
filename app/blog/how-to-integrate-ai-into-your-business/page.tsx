@@ -227,7 +227,7 @@ export default function HowToIntegrateAiPost() {
               <TourAgentDiagram />
 
               <p className="text-ink/85">
-                The key takeaway from the diagram is how little of the system is &quot;just the LLM.&quot; The model is the reasoning engine in Step 03, but reliability comes from the surrounding plumbing: structured context assembly before the prompt, deterministic guardrails on tool calls, and asynchronous trace logging after execution.
+                The key takeaway from the diagram is how little of the system is &quot;just the LLM.&quot; The model is the reasoning engine in Step 3, but reliability comes from the surrounding plumbing: structured context assembly before the prompt, guardrails on tool calls, and asynchronous trace logging after execution.
               </p>
             </section>
 
@@ -278,7 +278,7 @@ export default function HowToIntegrateAiPost() {
                     01
                   </span>
                   <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Always-on slim core:</span> Inject compact procedural rules, current date/time, and a lightweight lead header (<code className="font-mono text-[0.82em] text-ink">lead_id</code>, <code className="font-mono text-[0.82em] text-ink">property_id</code>, <code className="font-mono text-[0.82em] text-ink">crm_stage</code>).
+                    <span className="font-medium text-ink">Keep always-on rules minimal:</span> Only include core instructions and basic context (like today&apos;s date and who you&apos;re talking to) in every prompt to avoid bloat.
                   </div>
                 </li>
                 <li className="flex items-baseline gap-4 py-3.5">
@@ -286,7 +286,7 @@ export default function HowToIntegrateAiPost() {
                     02
                   </span>
                   <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Intent &amp; entity routing:</span> Classify what the message needs (policy Q&amp;A, calendar availability, reschedule) and extract entities (<code className="font-mono text-[0.82em] text-ink">Unit 4B</code>, <code className="font-mono text-[0.82em] text-ink">Thursday 2:30 PM</code>) so only relevant retrievers fire.
+                    <span className="font-medium text-ink">Figure out what to look up:</span> First, read the message to see what the customer is actually asking for and which unit or time they mentioned. If they only asked about pets, look up the pet policy - don&apos;t waste prompt space pulling calendar availability.
                   </div>
                 </li>
                 <li className="flex items-baseline gap-4 py-3.5">
@@ -294,7 +294,7 @@ export default function HowToIntegrateAiPost() {
                     03
                   </span>
                   <div className="text-pretty text-ink/85">
-                    <span className="font-medium text-ink">Metadata pre-filtering before vector search:</span> When running RAG over embeddings, filter first by structured metadata (<code className="font-mono text-[0.82em] text-ink">property_id = P-12 AND status = &apos;active&apos;</code>) before computing cosine similarity. This eliminates the classic RAG bug of pulling a pet policy from the wrong building or an outdated 2024 PDF.
+                    <span className="font-medium text-ink">Filter before vector search:</span> Narrow your documents down first (for example, only active docs for Property P-12) before running vector search. That way you don&apos;t accidentally pull a pet policy from the wrong building or an outdated file.
                   </div>
                 </li>
                 <li className="flex items-baseline gap-4 py-3.5">
@@ -306,16 +306,6 @@ export default function HowToIntegrateAiPost() {
                   </div>
                 </li>
               </ol>
-
-              {/* Hybrid retrieval callout */}
-              <aside className="my-8 border-l-2 border-mercor bg-mercor-tint/40 py-3.5 pr-4 pl-4 sm:py-4 sm:pr-5 sm:pl-5">
-                <div className="mb-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-mercor-deep uppercase">
-                  Rule of thumb - Hybrid retrieval
-                </div>
-                <p className="!mb-0 text-[0.9375rem] leading-[1.65] text-ink/90">
-                  <span className="font-medium text-ink">Never use RAG for volatile live state.</span> Use deterministic, parameterized queries or APIs for structured facts that change minute to minute (unit availability, open tour slots, CRM stage). Reserve vector embeddings and RAG for unstructured knowledge where semantic phrasing varies (policies, FAQs, call transcripts).
-                </p>
-              </aside>
             </section>
 
             {/* SECTION 04: GUARDRAILS */}
@@ -332,7 +322,7 @@ export default function HowToIntegrateAiPost() {
                     Read-only DB users
                   </span>
                   <span className="text-pretty text-ink/85">
-                    Any tool that reads availability, pricing, lead records, or historical logs should authenticate with a dedicated <span className="font-medium text-ink">read-only database role</span> scoped strictly to the views it needs. Even under prompt injection or malformed tool arguments, a read-only credential makes unauthorized writes impossible at the database layer.
+                    Any tool that reads availability, pricing, lead records, or historical logs should authenticate with a dedicated <span className="font-medium text-ink">read-only database role</span> scoped strictly to the views it needs.
                   </span>
                 </li>
                 <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
@@ -341,14 +331,6 @@ export default function HowToIntegrateAiPost() {
                   </span>
                   <span className="text-pretty text-ink/85">
                     Never give an agent raw SQL write access or generic <code className="font-mono text-[0.82em] text-ink">update_table</code> tools. Expose narrow, domain-specific endpoints like <code className="font-mono text-[0.82em] text-ink">reschedule_tour(lead_id, slot_id)</code> with strict schema validation and idempotency keys so retries cannot create duplicate bookings.
-                  </span>
-                </li>
-                <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
-                  <span className="font-mono text-micro font-medium text-mercor-deep">
-                    Deterministic checks
-                  </span>
-                  <span className="text-pretty text-ink/85">
-                    Re-verify invariants in application code before committing any write: confirm the target slot is still unbooked, falls within leasing hours, respects notice windows, and belongs to the authenticated <code className="font-mono text-[0.82em] text-ink">lead_id</code>.
                   </span>
                 </li>
                 <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
