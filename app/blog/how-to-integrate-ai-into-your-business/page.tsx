@@ -236,7 +236,7 @@ export default function HowToIntegrateAiPost() {
               <h2>03. Agent memory and dynamic context assembly</h2>
 
               <p className="text-ink/85">
-                Treating an agent&apos;s context as a single undifferentiated prompt quickly breaks down in production. A cleaner mental model - borrowed from cognitive architecture and widely used in modern agent systems - is splitting what the agent knows into <span className="font-medium text-ink">three distinct memory layers</span>:
+                Treating an agent&apos;s context as a single undifferentiated prompt quickly breaks down in production. A cleaner mental model is splitting what the agent knows into <span className="font-medium text-ink">three distinct memory layers</span>:
               </p>
 
               <ul className="my-8 divide-y divide-hairline border-y border-hairline">
