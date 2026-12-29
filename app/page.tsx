@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ContactEmailButton } from '@/components/contact-email-button';
+import { HeroBrandLockup } from '@/components/hero-brand-lockup';
 import { HeroNav } from '@/components/hero-nav';
 import { JarvisHudCanvas } from '@/components/jarvis-hud-canvas';
 import { ReadingProgress } from '@/components/reading-progress';
@@ -29,24 +30,8 @@ export default function HomePage() {
             <JarvisHudCanvas />
           </div>
 
-          {/* Bottom lockup: personal wordmark and bio */}
-          <div
-            className="hero-enter flex items-end justify-between gap-4 px-gutter text-lede"
-            style={{ animationDelay: '80ms' }}
-          >
-            <div className="flex flex-col gap-1">
-              <Link
-                href="/"
-                id="brand-name"
-                className="interactive-press self-start text-[1.25rem] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[1.375rem]"
-              >
-                {siteConfig.name}
-              </Link>
-              <p className="font-light text-pretty text-muted">
-                {siteConfig.tagline}
-              </p>
-            </div>
-          </div>
+          {/* Bottom lockup: personal wordmark and bio (fades out on scroll down, fades back in on scroll up) */}
+          <HeroBrandLockup />
         </section>
 
         {/* Single-column editorial content */}
