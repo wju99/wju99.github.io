@@ -110,9 +110,11 @@ export default function HomePage() {
             {about.closing}
           </p>
 
-          <p className="!mb-0 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
+          <p className="!mb-5 font-medium leading-[1.68] tracking-[-0.01em] text-ink">
             {about.currentRole}
           </p>
+
+          <p className="!mb-0 text-ink/85">{about.whatsNext}</p>
 
           {/* Blog section */}
           <section id="blog" className="scroll-mt-16">
