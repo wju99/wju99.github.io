@@ -287,10 +287,6 @@ export default function HowToIntegrateAiPost() {
                 <code>{TRACE_EXAMPLE}</code>
               </pre>
 
-              <p className="text-ink/85">
-                Notice that the trace stores not just the prompt and reply, but the exact document versions retrieved, vector similarity scores, structured state read at runtime, tool call outcomes, and the <span className="font-medium text-ink">downstream business outcome</span> joined later via <code className="font-mono text-[0.82em] text-ink">lead_id</code>.
-              </p>
-
               <h3>Turning production signals into self-improvement</h3>
 
               <p className="text-ink/85">
