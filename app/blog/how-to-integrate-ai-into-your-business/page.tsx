@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ReadingProgress } from '@/components/reading-progress';
+import { ScrollFadeScope } from '@/components/scroll-fade-scope';
 import { SiteFooter } from '@/components/site-footer';
 import { TourAgentDiagram } from '@/components/tour-agent-diagram';
 import { siteConfig } from '@/lib/site';
@@ -76,6 +77,7 @@ export default function HowToIntegrateAiPost() {
         </header>
 
         <main className="mx-auto w-full max-w-prose grow px-gutter pt-12 pb-24 md:pt-20">
+          <ScrollFadeScope>
           {/* Article header */}
           <header className="mb-12">
             <div className="mb-4 font-mono text-micro tracking-[0.04em] text-mercor-deep uppercase">
@@ -435,6 +437,7 @@ export default function HowToIntegrateAiPost() {
               </span>
             </Link>
           </div>
+          </ScrollFadeScope>
         </main>
 
         <SiteFooter />

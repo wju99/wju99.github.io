@@ -11,13 +11,16 @@ export function HeroBrandLockup() {
     const el = containerRef.current;
     if (!el) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     let frameId = 0;
 
     const update = () => {
       frameId = 0;
       const fadeDistance = Math.min(280, Math.max(160, window.innerHeight * 0.3));
-      const progress = Math.max(0, Math.min(1, window.scrollY / fadeDistance));
-      const opacity = 1 - progress;
+      const t = Math.max(0, Math.min(1, window.scrollY / fadeDistance));
+      const eased = t * t * (3 - 2 * t);
+      const opacity = 1 - eased;
 
       el.style.opacity = opacity.toFixed(3);
       el.style.pointerEvents = opacity <= 0.05 ? 'none' : '';
@@ -39,6 +42,8 @@ export function HeroBrandLockup() {
       }
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
+      el.style.opacity = '';
+      el.style.pointerEvents = '';
     };
   }, []);
 

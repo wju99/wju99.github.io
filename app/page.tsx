@@ -4,6 +4,7 @@ import { HeroBrandLockup } from '@/components/hero-brand-lockup';
 import { HeroNav } from '@/components/hero-nav';
 import { JarvisHudCanvas } from '@/components/jarvis-hud-canvas';
 import { ReadingProgress } from '@/components/reading-progress';
+import { ScrollFadeScope } from '@/components/scroll-fade-scope';
 import { SiteFooter } from '@/components/site-footer';
 import { siteConfig } from '@/lib/site';
 
@@ -35,6 +36,7 @@ export default function HomePage() {
         </section>
 
         {/* Single-column editorial content */}
+        <ScrollFadeScope>
         <article
           id="about"
           className="prose-editorial mx-auto max-w-prose scroll-mt-0 px-gutter pt-24 pb-24 font-sans text-prose font-normal outline-none md:pt-40"
@@ -177,6 +179,7 @@ export default function HomePage() {
             </div>
           </section>
         </article>
+        </ScrollFadeScope>
       </main>
 
       <SiteFooter />
