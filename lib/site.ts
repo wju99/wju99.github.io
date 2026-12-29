@@ -87,10 +87,10 @@ export const siteConfig = {
 
   blog: [
     {
-      id: 'how-to-integrate-ai-into-your-business',
-      title: 'How to integrate AI into your business',
+      id: 'how-to-create-an-ai-agent-for-your-business',
+      title: 'How to create an AI agent for your business',
       meta: 'Dec 2026',
-      href: '/blog/how-to-integrate-ai-into-your-business',
+      href: '/blog/how-to-create-an-ai-agent-for-your-business',
     },
     {
       id: 'building-an-aeo-optimization-agent-at-omni',

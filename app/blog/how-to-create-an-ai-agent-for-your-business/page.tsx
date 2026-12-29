@@ -1,0 +1,376 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ReadingProgress } from '@/components/reading-progress';
+import { ScrollFadeScope } from '@/components/scroll-fade-scope';
+import { SiteFooter } from '@/components/site-footer';
+import { TourAgentDiagram } from '@/components/tour-agent-diagram';
+import { siteConfig } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'How to create an AI agent for your business',
+  description:
+    'A practical technical guide to preparing your existing data infrastructure for AI agents and designing a reliable, self-improving agent architecture.',
+};
+
+const TOC_ITEMS = [
+  { id: 'data-infrastructure', num: '01', label: 'The underlying data your agent needs' },
+  { id: 'agent-anatomy', num: '02', label: 'Anatomy of an AI agent (example)' },
+  { id: 'memory-and-context', num: '03', label: 'Memory, RAG & context assembly' },
+  { id: 'guardrails', num: '04', label: 'Guardrails & safe execution' },
+  { id: 'traces-and-improvement', num: '05', label: 'Production traces & self-improvement' },
+];
+
+const TRACE_EXAMPLE = `{
+  "trace_id": "tr_9f41a2c8",
+  "lead_id": "1042",
+  "property_id": "P-12",
+  "input": "Does Unit 4B allow dogs? Move tomorrow's tour to Thu 2:30?",
+  "retrieved_context": {
+    "structured": {
+      "unit_4b_status": "available",
+      "slot_thu_1430": "open",
+      "crm_stage": "tour_scheduled"
+    },
+    "unstructured": [
+      { "doc": "pet_policy_v2", "score": 0.91, "filter": "prop=P-12" },
+      { "doc": "call_882", "score": 0.84, "filter": "lead=1042" }
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "reschedule_tour",
+      "args": { "lead_id": "1042", "slot_id": "thu_1430" },
+      "status": "ok"
+    }
+  ],
+  "reply": "Dogs under 40 lbs are welcome. Tour moved to Thu 2:30 PM.",
+  "latency_ms": 1420,
+  "outcome": {
+    "rescheduled": true,
+    "escalated": false,
+    "downstream_signal": "tour_attended"
+  }
+}`;
+
+export default function HowToCreateAiAgentPost() {
+  return (
+    <>
+      <ReadingProgress />
+
+      <div className="flex min-h-svh flex-col justify-between">
+        {/* Minimal editorial top bar */}
+        <header className="hero-enter flex items-center justify-between gap-4 px-gutter py-5 text-meta sm:py-7">
+          <Link
+            href="/"
+            id="post-home-brand"
+            className="interactive-press text-[1.0625rem] font-medium tracking-[-0.02em] text-ink transition-colors hover:text-mercor-deep"
+          >
+            {siteConfig.name}
+          </Link>
+          <Link
+            href="/#blog"
+            id="post-back-link"
+            className="interactive-press font-mono text-micro text-muted transition-colors hover:text-mercor-deep"
+          >
+            &larr; All posts
+          </Link>
+        </header>
+
+        <main className="mx-auto w-full max-w-prose grow px-gutter pt-12 pb-24 md:pt-20">
+          <ScrollFadeScope>
+          {/* Article header */}
+          <header className="mb-12">
+            <div className="mb-4 font-mono text-micro tracking-[0.04em] text-mercor-deep uppercase">
+              December 2026 &middot; Engineering Playbook
+            </div>
+            <h1 className="mb-5 text-[1.75rem] leading-[1.18] font-normal tracking-[-0.03em] text-balance text-ink sm:text-[2.125rem]">
+              How to create an AI agent for your business
+            </h1>
+            <p className="text-[1.0625rem] leading-[1.65] font-light text-pretty text-muted sm:text-[1.125rem]">
+              A guide to designing reliable, self-improving AI agents - grounded in a real tour scheduling example.
+            </p>
+          </header>
+
+          {/* Compact table of contents */}
+          <nav
+            aria-label="Table of contents"
+            className="mb-14 border-y border-hairline py-4"
+          >
+            <div className="mb-3 font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase">
+              On this page
+            </div>
+            <ol className="grid gap-2 sm:grid-cols-2">
+              {TOC_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="group inline-flex items-baseline gap-2.5 text-byline text-ink/85 transition-colors hover:text-mercor-deep"
+                  >
+                    <span className="font-mono text-micro text-mercor-deep">
+                      {item.num}
+                    </span>
+                    <span className="underline-offset-4 group-hover:underline group-hover:decoration-mercor">
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <article className="prose-editorial font-sans text-prose font-normal">
+            {/* INTRO */}
+            <p className="!mb-6 text-[1.0625rem] leading-[1.68] tracking-[-0.01em] text-ink">
+              My best friend (and former cofounder) is the CEO of a small to mid-sized property management company. He recently came to me with a question:
+            </p>
+
+            <blockquote className="my-7 border-l-2 border-mercor bg-mercor-tint/40 py-3.5 pr-4 pl-4 text-[1rem] leading-[1.65] text-ink sm:py-4 sm:pr-5 sm:pl-5">
+              &quot;I want to figure out how I can better leverage technology and AI in my business in 2027. Where do I even start?&quot;
+            </blockquote>
+
+            <p className="text-ink/85">
+              Launching reliable AI agents comes down to two things: <span className="font-medium text-ink">building the right underlying data infrastructure</span> and <span className="font-medium text-ink">selecting the right context to pass to the model</span>.
+            </p>
+
+            <p className="text-ink/85">
+              This post walks through a real example I talked through with him over lunch: a tour scheduling agent. The specifics are property management, but the same concepts apply to almost any business.
+            </p>
+
+            {/* SECTION 01: DATA INFRASTRUCTURE */}
+            <section id="data-infrastructure" className="scroll-mt-16">
+              <h2>01. The underlying data your agent needs</h2>
+
+              <p className="text-ink/85">
+                Before writing any agent code, map out the exact data the agent needs to do its job. For our tour scheduling agent, that comes down to four buckets - all linked by shared IDs (<code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">lead_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">property_id</code>, <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">unit_id</code>) so the agent sees one connected picture instead of isolated fragments:
+              </p>
+
+              {/* Required data table */}
+              <div className="my-7 overflow-x-auto border-y border-hairline">
+                <table className="w-full border-collapse text-left text-[0.875rem]">
+                  <thead>
+                    <tr className="border-b border-hairline font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+                      <th className="py-3 pr-4 font-normal">Data Needed</th>
+                      <th className="py-3 pr-4 font-normal">Link Key</th>
+                      <th className="py-3 font-normal">Tour Agent Example</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-hairline text-ink/85">
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-ink">Live operational state</td>
+                      <td className="py-3 pr-4 font-mono text-micro text-mercor-deep">lead_id, unit_id</td>
+                      <td className="py-3">Unit 4B availability, open Thu slots, CRM stage</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-ink">Property knowledge</td>
+                      <td className="py-3 pr-4 font-mono text-micro text-mercor-deep">property_id</td>
+                      <td className="py-3">Pet policy, parking rules, 24-hr reschedule terms</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-ink">Interaction history</td>
+                      <td className="py-3 pr-4 font-mono text-micro text-mercor-deep">lead_id</td>
+                      <td className="py-3">Past call transcripts, SMS/email threads, preferences</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-ink">Agent telemetry</td>
+                      <td className="py-3 pr-4 font-mono text-micro text-mercor-deep">trace_id, lead_id</td>
+                      <td className="py-3">Retrieved context, tool calls, replies, outcomes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* SECTION 02: ANATOMY OF AN AI AGENT */}
+            <section id="agent-anatomy" className="scroll-mt-16">
+              <h2>02. Anatomy of an AI agent: the tour scheduling example</h2>
+
+              <p className="text-ink/85">
+                Once your structured state and unstructured knowledge are linked by canonical IDs, you can design an agent that actually resolves real customer requests end to end. Consider a typical inbound message from Lead <code className="rounded bg-mercor-tint/60 px-1.5 py-0.5 font-mono text-[0.85em] text-ink">#1042</code>:
+              </p>
+
+              <p className="border-l-2 border-hairline pl-4 text-ink italic">
+                &quot;Does Unit 4B allow dogs? Also can we move tomorrow&apos;s tour to Thu at 2:30?&quot;
+              </p>
+
+              <p className="text-ink/85">
+                A plain FAQ bot fails here. The first half of the message requires <span className="font-medium text-ink">unstructured policy retrieval</span> scoped to the right property, while the second half requires <span className="font-medium text-ink">live structured reads and modifying state</span> across a calendar and CRM. Here is how the runtime handles both in one coordinated pass:
+              </p>
+
+              <TourAgentDiagram />
+
+              <p className="text-ink/85">
+                The key takeaway from the diagram is how little of the system is &quot;just the LLM.&quot; The model is the brain, but reliability comes from structured context assembly before the prompt, guardrails on tool calls, and asynchronous trace logging after execution.
+              </p>
+            </section>
+
+            {/* SECTION 03: MEMORY & CONTEXT ASSEMBLY */}
+            <section id="memory-and-context" className="scroll-mt-16">
+              <h2>03. Agent memory and dynamic context assembly</h2>
+
+              <p className="text-ink/85">
+                Treating an agent&apos;s context as a single undifferentiated prompt is inefficient and ineffective. A cleaner mental model is splitting what the agent knows into <span className="font-medium text-ink">three distinct memory layers</span>:
+              </p>
+
+              <ul className="my-8 divide-y divide-hairline border-y border-hairline">
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[10.5rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Procedural memory
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">How the agent operates.</span> System instructions, brand voice, business rules (e.g., require 24-hour notice for reschedules, never quote custom rent concessions), escalation triggers, tool definitions, and curated few-shot examples of correct tool calls.
+                  </span>
+                </li>
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[10.5rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Episodic memory
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">What happened previously with this lead.</span> Past interactions tied to <code className="rounded bg-mercor-tint/60 px-1 py-0.5 font-mono text-[0.82em] text-ink">lead_id</code> - summarized call transcripts, previous tour reschedules, and extracted preferences (&quot;has a 30 lb dog&quot;, &quot;prefers late afternoon slots&quot;). This prevents the customer from having to repeat themselves across channels.
+                  </span>
+                </li>
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[10.5rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Semantic memory
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">Durable domain and business knowledge.</span> Building-level pet and parking policies, lease application requirements, neighborhood FAQs, and property specs that stay true across every lead.
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            {/* SECTION 04: GUARDRAILS */}
+            <section id="guardrails" className="scroll-mt-16">
+              <h2>04. Guardrails and safe execution</h2>
+
+              <p className="text-ink/85">
+                A common mistake when moving from a read-only assistant to an agent that can take action is relying on prompt instructions for safety (&quot;Never delete database records&quot; or &quot;Always check if a slot is open&quot;). Prompts are probabilistic. Production guardrails have to be enforced in <span className="font-medium text-ink">infrastructure and code</span>:
+              </p>
+
+              <ul className="my-8 divide-y divide-hairline border-y border-hairline">
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Read-only DB users
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    Any tool that reads availability, pricing, lead records, or historical logs should authenticate with a dedicated <span className="font-medium text-ink">read-only database role</span> scoped strictly to the views it needs.
+                  </span>
+                </li>
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Scoped write tools
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    Never give an agent raw SQL write access or generic <code className="font-mono text-[0.82em] text-ink">update_table</code> tools. Expose narrow, domain-specific endpoints like <code className="font-mono text-[0.82em] text-ink">reschedule_tour(lead_id, slot_id)</code> with strict schema validation and idempotency keys so retries cannot create duplicate bookings.
+                  </span>
+                </li>
+                <li className="grid gap-1.5 py-4 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Human escalation paths
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    Define clean exit hatches to a human leasing agent whenever retrieval confidence is low, two policy documents conflict, a prospect requests a lease exception (e.g., waiving a breed restriction), or a tool call fails twice. Escalating gracefully builds far more trust than guessing.
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            {/* SECTION 05: PRODUCTION TRACES & SELF-IMPROVEMENT */}
+            <section id="traces-and-improvement" className="scroll-mt-16">
+              <h2>05. Production traces and building a self-improving system</h2>
+
+              <p className="text-ink/85">
+                Shipping the first version of an agent is Day 1, not the finish line. Logging a complete <span className="font-medium text-ink">production trace</span> for every interaction gives you clear auditability and a foundation for self-improvement:
+              </p>
+
+              <pre className="my-7 overflow-x-auto border border-hairline bg-white/80 p-4 font-mono text-[0.78rem] leading-[1.6] text-ink sm:p-5">
+                <code>{TRACE_EXAMPLE}</code>
+              </pre>
+
+              <h3>Turning production signals into self-improvement</h3>
+
+              <p className="text-ink/85">
+                You cannot manually review every conversation as volume grows. Instead, you mine traces using two classes of signals:
+              </p>
+
+              <div className="my-7 divide-y divide-hairline border-y border-hairline">
+                <div className="grid gap-1.5 py-4 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Explicit signals
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    Human escalations, tool execution errors, empty retrieval results (indicating a missing FAQ or policy doc), or direct customer corrections (&quot;No, I meant next Thursday&quot;).
+                  </span>
+                </div>
+                <div className="grid gap-1.5 py-4 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-5">
+                  <span className="font-mono text-micro font-medium text-mercor-deep">
+                    Implicit signals
+                  </span>
+                  <span className="text-pretty text-ink/85">
+                    Behavioral patterns that reveal silent failures: a prospect expressing frustration, asking the exact same question twice, cancelling immediately after an AI-booked slot, or a human leasing agent manually editing a booking right after the AI touched it.
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-ink/85">
+                Once those flagged traces land in your trace store, closing the loop becomes a disciplined engineering cycle rather than prompt-tweaking guesswork:
+              </p>
+
+              <ol className="my-7 divide-y divide-hairline border-y border-hairline">
+                <li className="flex items-baseline gap-4 py-3.5">
+                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
+                    01
+                  </span>
+                  <div className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">Group failures by root cause:</span> Separate knowledge gaps (missing or stale policy doc), retrieval errors (right doc existed, wrong chunk ranked), and reasoning/tool errors (right context provided, bad decision made).
+                  </div>
+                </li>
+                <li className="flex items-baseline gap-4 py-3.5">
+                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
+                    02
+                  </span>
+                  <div className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">Fix the right layer:</span> Update semantic docs for knowledge gaps, tighten metadata filters or chunking for retrieval misses, and refine procedural memory or tool contracts for reasoning mistakes.
+                  </div>
+                </li>
+                <li className="flex items-baseline gap-4 py-3.5">
+                  <span className="shrink-0 font-mono text-micro font-medium text-mercor-deep">
+                    03
+                  </span>
+                  <div className="text-pretty text-ink/85">
+                    <span className="font-medium text-ink">Promote failures into regression evals:</span> Turn every real production failure into a permanent test case in an offline eval suite (graded deterministically on tool calls and with an LLM judge on answer fidelity).
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </article>
+
+          {/* Bottom post navigation */}
+          <div className="mt-16 flex items-center justify-between gap-4 border-t border-hairline pt-8 text-byline">
+            <Link
+              href="/#blog"
+              className="interactive-press font-mono text-micro text-muted transition-colors hover:text-mercor-deep"
+            >
+              &larr; Back to home
+            </Link>
+            <Link
+              href="/#chat"
+              className="interactive-press group inline-flex items-baseline gap-1.5 text-ink underline decoration-mercor decoration-1 underline-offset-4 transition-colors hover:text-mercor-deep hover:decoration-mercor-deep"
+            >
+              <span>Want to chat about this?</span>
+              <span
+                aria-hidden="true"
+                className="inline-block text-mercor transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-mercor-deep"
+              >
+                &rarr;
+              </span>
+            </Link>
+          </div>
+          </ScrollFadeScope>
+        </main>
+
+        <SiteFooter />
+      </div>
+    </>
+  );
+}
