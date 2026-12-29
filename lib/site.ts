@@ -92,6 +92,11 @@ export const siteConfig = {
       meta: 'Dec 2026',
       href: '/blog/how-to-integrate-ai-into-your-business',
     },
+    {
+      id: 'building-an-aeo-optimization-agent-at-omni',
+      title: 'Building an AEO optimization agent at Omni',
+      meta: 'Coming Soon',
+    },
   ] as ScaffoldRow[],
 
   chat: {

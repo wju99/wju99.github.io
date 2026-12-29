@@ -140,8 +140,8 @@ export default function HomePage() {
                       </span>
                     </Link>
                   ) : (
-                    <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <span className="text-lede font-normal tracking-[-0.01em] text-ink">
+                    <div className="flex cursor-default items-baseline justify-between gap-4 py-3.5">
+                      <span className="text-lede font-normal tracking-[-0.01em] text-ink/65">
                         {item.title}
                       </span>
                       <span className="shrink-0 font-mono text-micro text-muted">
