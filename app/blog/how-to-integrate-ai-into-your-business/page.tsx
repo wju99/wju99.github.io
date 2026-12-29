@@ -119,7 +119,7 @@ export default function HowToIntegrateAiPost() {
           <article className="prose-editorial font-sans text-prose font-normal">
             {/* INTRO */}
             <p className="!mb-6 text-[1.0625rem] leading-[1.68] tracking-[-0.01em] text-ink">
-              My best friend (and former cofounder) is the CEO of a small to mid-sized property management company. He recently came to me with a question I hear from operators constantly:
+              My best friend (and former cofounder) is the CEO of a small to mid-sized property management company. He recently came to me with a question:
             </p>
 
             <blockquote className="my-7 border-l-2 border-mercor bg-mercor-tint/40 py-3.5 pr-4 pl-4 text-[1rem] leading-[1.65] text-ink sm:py-4 sm:pr-5 sm:pl-5">
@@ -127,15 +127,11 @@ export default function HowToIntegrateAiPost() {
             </blockquote>
 
             <p className="text-ink/85">
-              Most companies answer that question backwards. They start by picking a model provider or buying an off-the-shelf chatbot, plug it into a handful of static FAQs, and wonder why it hallucinates policies, double-books appointments, or fails the moment a customer asks anything non-trivial.
+              Launching reliable AI agents comes down to two things: <span className="font-medium text-ink">building the right underlying data infrastructure</span> and <span className="font-medium text-ink">selecting the right context to pass to the model</span>.
             </p>
 
             <p className="text-ink/85">
-              When an AI deployment fails in production, the model is rarely the root cause. Almost every failure traces back to two engineering layers: <span className="font-medium text-ink">the data infrastructure feeding the agent</span> and <span className="font-medium text-ink">the runtime architecture governing how it retrieves context, acts safely, and improves over time</span>.
-            </p>
-
-            <p className="text-ink/85">
-              This post walks through both layers at a technical level. To keep everything concrete, we will use a single running example from his property management business: an <span className="font-medium text-ink">AI tour scheduling agent</span> that handles booking, rescheduling, and pre-tour Q&amp;A (pets, parking, availability) across SMS, email, and chat.
+              To make both concrete, this post walks through a real example I broke down for him over lunch - a tour scheduling agent - though the same principles apply to agents and businesses broadly.
             </p>
 
             {/* SECTION 01: DATA INFRASTRUCTURE */}
